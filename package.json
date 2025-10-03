@@ -1,0 +1,49 @@
+{
+  "name": "lambda-api-best-practices",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "kysely:init": "kysely init",
+    "kysely:migrate:make": "kysely migrate:make -x=ts",
+    "kysely:migrate:latest": "dotenv -e env/.env -- kysely migrate:latest",
+    "kysely:migrate:down": "dotenv -e env/.env -- kysely migrate:down",
+    "kysely:migrate:up": "dotenv -e env/.env -- kysely migrate:up",
+    "kysely:seed:make": "kysely seed:make -x=ts init-data",
+    "kysely:seed:run": "dotenv -e env/.env -- kysely seed:run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "@types/bun": "latest",
+    "@types/pg": "^8.15.5",
+    "dotenv": "^17.2.3",
+    "dotenv-cli": "^10.0.0",
+    "eslint": "^9.36.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "globals": "^16.4.0",
+    "kysely-ctl": "^0.19.0",
+    "prettier": "3.6.2",
+    "typescript-eslint": "^8.45.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/logger": "^2.27.0",
+    "@aws-lambda-powertools/parser": "^2.27.0",
+    "@middy/core": "^6.4.5",
+    "@middy/http-error-handler": "^6.4.5",
+    "@middy/http-response-serializer": "^6.4.5",
+    "@types/http-errors": "^2.0.5",
+    "dayjs": "^1.11.18",
+    "http-errors": "^2.0.0",
+    "kysely": "^0.28.7",
+    "pg": "^8.16.3",
+    "zod": "^4.1.11"
+  }
+}
