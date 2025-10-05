@@ -27,6 +27,14 @@ export class ApiGatewayFactory extends CommonFactory {
         allowMethods: apigateway.Cors.ALL_METHODS,
         allowHeaders: ['Content-Type', 'Authorization'],
       },
+      // 启用 OpenAPI 文档导出
+      deploy: true,
+      deployOptions: {
+        stageName: 'prod',
+        description: 'Production stage with OpenAPI documentation',
+      },
+      // 添加描述信息,会出现在导出的 OpenAPI 文档中
+      description: '基于 AWS Lambda、Kysely 和 PostgreSQL 的最佳实践 API',
     });
 
     return this.api;

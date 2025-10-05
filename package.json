@@ -7,6 +7,8 @@
     "lint": "eslint . --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
+    "openapi:generate": "bun run scripts/generate-openapi.ts",
+    "openapi:html": "bun run openapi:generate && redocly build-docs docs/openapi.json --output=docs/api-docs.html",
     "kysely:init": "kysely init",
     "kysely:migrate:make": "kysely migrate:make -x=ts",
     "kysely:migrate:latest": "dotenv -e env/.env -- kysely migrate:latest",
@@ -16,7 +18,9 @@
     "kysely:seed:run": "dotenv -e env/.env -- kysely seed:run"
   },
   "devDependencies": {
+    "@asteasolutions/zod-to-openapi": "^8.1.0",
     "@eslint/js": "^9.36.0",
+    "@redocly/cli": "^2.3.0",
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "@types/bun": "latest",
     "@types/pg": "^8.15.5",

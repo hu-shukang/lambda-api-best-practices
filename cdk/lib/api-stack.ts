@@ -29,5 +29,12 @@ export class APIStack extends cdk.Stack {
       description: 'API Gateway URL',
       exportName: `${process.env.API_NAME}-api-url-${process.env.NODE_ENV}`,
     });
+
+    // 输出 OpenAPI 文档 URL
+    const api = apiGatewayFactory['api']; // 访问私有属性
+    new cdk.CfnOutput(this, 'OpenAPIDocumentUrl', {
+      value: `https://${api.restApiId}.execute-api.${this.region}.amazonaws.com/prod/api-docs`,
+      description: 'OpenAPI 文档导出 URL (在 API Gateway 控制台查看)',
+    });
   }
 }
