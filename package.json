@@ -15,7 +15,8 @@
     "kysely:migrate:down": "dotenv -e env/.env -- kysely migrate:down",
     "kysely:migrate:up": "dotenv -e env/.env -- kysely migrate:up",
     "kysely:seed:make": "kysely seed:make -x=ts init-data",
-    "kysely:seed:run": "dotenv -e env/.env -- kysely seed:run"
+    "kysely:seed:run": "dotenv -e env/.env -- kysely seed:run",
+    "deploy:infra:it": "cdk deploy la-infra-stack-it --require-approval never -c env=it"
   },
   "devDependencies": {
     "@asteasolutions/zod-to-openapi": "^8.1.0",

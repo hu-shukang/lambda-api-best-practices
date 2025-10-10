@@ -20,9 +20,7 @@
       "post": {
         "summary": "新增书籍",
         "description": "创建一本新书籍记录",
-        "tags": [
-          "Book"
-        ],
+        "tags": ["Book"],
         "requestBody": {
           "content": {
             "application/json": {
@@ -45,11 +43,7 @@
                     "description": "书籍简介"
                   }
                 },
-                "required": [
-                  "categoryId",
-                  "bookName",
-                  "description"
-                ]
+                "required": ["categoryId", "bookName", "description"]
               }
             }
           }
@@ -68,9 +62,7 @@
                       "description": "ID"
                     }
                   },
-                  "required": [
-                    "id"
-                  ]
+                  "required": ["id"]
                 }
               }
             }
@@ -86,9 +78,7 @@
       "get": {
         "summary": "查询书籍",
         "description": "根据关键词分页查询书籍列表",
-        "tags": [
-          "Book"
-        ],
+        "tags": ["Book"],
         "parameters": [
           {
             "schema": {
@@ -172,13 +162,7 @@
                             "description": "更新日期"
                           }
                         },
-                        "required": [
-                          "id",
-                          "categoryId",
-                          "bookName",
-                          "description",
-                          "createdAt"
-                        ]
+                        "required": ["id", "categoryId", "bookName", "description", "createdAt"]
                       }
                     },
                     "total": {
@@ -186,10 +170,7 @@
                       "description": "总数"
                     }
                   },
-                  "required": [
-                    "items",
-                    "total"
-                  ]
+                  "required": ["items", "total"]
                 }
               }
             }
@@ -207,9 +188,7 @@
       "delete": {
         "summary": "删除书籍",
         "description": "根据 ID 删除书籍",
-        "tags": [
-          "Book"
-        ],
+        "tags": ["Book"],
         "parameters": [
           {
             "schema": {
@@ -236,9 +215,7 @@
                       "description": "操作是否成功"
                     }
                   },
-                  "required": [
-                    "success"
-                  ]
+                  "required": ["success"]
                 }
               }
             }
@@ -257,9 +234,7 @@
       "put": {
         "summary": "更新书籍",
         "description": "根据 ID 更新书籍信息",
-        "tags": [
-          "Book"
-        ],
+        "tags": ["Book"],
         "parameters": [
           {
             "schema": {
@@ -295,11 +270,7 @@
                     "description": "书籍简介"
                   }
                 },
-                "required": [
-                  "categoryId",
-                  "bookName",
-                  "description"
-                ]
+                "required": ["categoryId", "bookName", "description"]
               }
             }
           }
@@ -317,9 +288,7 @@
                       "description": "操作是否成功"
                     }
                   },
-                  "required": [
-                    "success"
-                  ]
+                  "required": ["success"]
                 }
               }
             }
@@ -340,9 +309,7 @@
       "post": {
         "summary": "新增分类",
         "description": "创建一个新的书籍分类",
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "requestBody": {
           "content": {
             "application/json": {
@@ -355,9 +322,7 @@
                     "description": "分类名"
                   }
                 },
-                "required": [
-                  "categoryName"
-                ]
+                "required": ["categoryName"]
               }
             }
           }
@@ -376,9 +341,7 @@
                       "description": "ID"
                     }
                   },
-                  "required": [
-                    "id"
-                  ]
+                  "required": ["id"]
                 }
               }
             }
@@ -394,9 +357,7 @@
       "get": {
         "summary": "查询分类",
         "description": "根据分类名称分页查询分类列表",
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "parameters": [
           {
             "schema": {
@@ -470,11 +431,7 @@
                             "description": "更新日期"
                           }
                         },
-                        "required": [
-                          "id",
-                          "categoryName",
-                          "createdAt"
-                        ]
+                        "required": ["id", "categoryName", "createdAt"]
                       }
                     },
                     "total": {
@@ -482,10 +439,7 @@
                       "description": "总数"
                     }
                   },
-                  "required": [
-                    "items",
-                    "total"
-                  ]
+                  "required": ["items", "total"]
                 }
               }
             }
@@ -503,9 +457,7 @@
       "delete": {
         "summary": "删除分类",
         "description": "根据 ID 删除分类",
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "parameters": [
           {
             "schema": {
@@ -532,9 +484,7 @@
                       "description": "操作是否成功"
                     }
                   },
-                  "required": [
-                    "success"
-                  ]
+                  "required": ["success"]
                 }
               }
             }

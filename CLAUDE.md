@@ -85,6 +85,7 @@ bun run kysely:seed:run            # 运行种子数据
 ### 自定义 Kysely 插件
 
 **DateToStringPlugin** (`src/database/plugins/date-to-string.plugin.ts`):
+
 - 转换所有查询结果中的 Date 对象为 ISO 8601 字符串
 - 使用 dayjs 进行格式化
 - 确保 Lambda 响应的 JSON 序列化一致性
