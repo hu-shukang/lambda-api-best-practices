@@ -14,6 +14,19 @@ export default defineConfig([
   tseslint.configs.recommended,
   eslintPluginPrettierRecommended,
   {
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
+        },
+      ],
+    },
+  },
+  {
     files: ['.config/**/*.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': ['off'],

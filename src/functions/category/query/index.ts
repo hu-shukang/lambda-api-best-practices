@@ -22,14 +22,17 @@ export const handler = middy()
   .handler(async (event) => {
     const { categoryName, limit, offset } = event.queryStringParameters;
     const result = await db
-      .selectFrom('category_tbl')
+      .selectFrom('category_tbl as c')
       .selectAll()
-      .where('categoryName', 'like', `%${categoryName}%`)
+      .select((eb) => eb.fn.count<number>('c.id').over().as('totalCount'))
+      .where('c.categoryName', 'like', `%${categoryName}%`)
       .offset(offset)
       .limit(limit)
       .execute();
+    const items = result.map(({ totalCount: _, ...item }) => item);
+    const total = result[0]?.totalCount ?? 0;
     return {
       statusCode: 200,
-      body: result,
+      body: { items, total },
     };
   });

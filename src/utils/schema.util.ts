@@ -7,7 +7,7 @@ export const SCHEMA = {
     updatedAt: z.iso.datetime().describe('更新日期'),
     offset: z.coerce.number().nonnegative().default(0).describe('offset'),
     limit: z.coerce.number().nonnegative().default(10).describe('limit'),
-    keywork: z.string().max(100).describe('キーワード'),
+    keyword: z.string().max(100).describe('キーワード'),
   },
   category: {
     categoryId: z.uuid().describe('ID'),

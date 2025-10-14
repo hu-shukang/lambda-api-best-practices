@@ -27,7 +27,7 @@ export const handler = middy()
       .set({ ...event.body, updatedAt: new Date() })
       .where('id', '=', id)
       .executeTakeFirst();
-    if (result.numUpdatedRows != 1n) {
+    if (result.numUpdatedRows !== 1n) {
       throw new createError.NotFound();
     }
     return {

@@ -5,7 +5,7 @@ import { registry } from '@/utils/openapi.util';
 import { SCHEMA } from '@/utils/schema.util';
 
 const queryParamsSchema = z.object({
-  keywork: SCHEMA.common.keywork,
+  keyword: SCHEMA.common.keyword,
   offset: SCHEMA.common.offset,
   limit: SCHEMA.common.limit,
 });

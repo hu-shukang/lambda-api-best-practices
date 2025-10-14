@@ -20,13 +20,15 @@ export const handler = middy()
   .use(serializer())
   .use(parser({ schema: schema }))
   .handler(async (event) => {
-    const { keywork, limit, offset } = event.queryStringParameters;
-    const pattern = `%${keywork}%`;
+    const { keyword, limit, offset } = event.queryStringParameters;
+    const pattern = `%${keyword.replace(/[%_]/g, '\\$&')}%`;
+
     const result = await db
       .selectFrom('book_tbl as b')
       .innerJoin('category_tbl as c', 'b.categoryId', 'c.id')
       .selectAll('b')
       .select(['c.categoryName'])
+      .select((eb) => eb.fn.count<number>('b.id').over().as('totalCount'))
       .where((eb) =>
         eb.or([
           eb('b.bookName', 'like', pattern),
@@ -37,8 +39,11 @@ export const handler = middy()
       .offset(offset)
       .limit(limit)
       .execute();
+
+    const items = result.map(({ totalCount: _, ...item }) => item);
+    const total = result[0]?.totalCount ?? 0;
     return {
       statusCode: 200,
-      body: result,
+      body: { items, total },
     };
   });
