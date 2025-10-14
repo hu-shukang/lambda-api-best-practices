@@ -100,5 +100,11 @@ export class InfraStack extends cdk.Stack {
       description: 'Isolated Subnet C ID',
       exportName: `${appName}-isolated-subnet-c-${env}`,
     });
+
+    new cdk.CfnOutput(this, 'db-secret-name', {
+      value: dbSecret.secretName,
+      description: 'secret name for RDS',
+      exportName: `${appName}-db-secret-name-${env}`,
+    });
   }
 }

@@ -9,6 +9,8 @@ type FunctionProps = Omit<nodejs.NodejsFunctionProps, 'functionName'> &
   Required<Pick<nodejs.NodejsFunction, 'functionName'>>;
 
 export class LambdaFactory extends CommonFactory {
+  private baseDir = '../../../src/functions';
+
   private constructor(stack: cdk.Stack) {
     super(stack);
   }
@@ -18,6 +20,7 @@ export class LambdaFactory extends CommonFactory {
   }
 
   private createLambda(props: FunctionProps) {
+    const secret = this.getDBSecretFromOutput();
     return new nodejs.NodejsFunction(this.stack, props.functionName, {
       runtime: lambda.Runtime.NODEJS_22_X,
       role: this.getLambdaAccessRole(),
@@ -31,6 +34,13 @@ export class LambdaFactory extends CommonFactory {
         format: nodejs.OutputFormat.ESM,
         externalModules: ['@aws-lambda-powertools/*', '@aws-sdk/*'],
       },
+      environment: {
+        DB_HOST: secret.secretValueFromJson('host').unsafeUnwrap(),
+        DB_PORT: secret.secretValueFromJson('port').unsafeUnwrap(),
+        DB_NAME: secret.secretValueFromJson('dbname').unsafeUnwrap(),
+        DB_USER: secret.secretValueFromJson('username').unsafeUnwrap(),
+        DB_PASSWORD: secret.secretValueFromJson('password').unsafeUnwrap(),
+      },
       ...props,
     });
   }
@@ -40,7 +50,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-book-add-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/book/add/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/book/add/index.ts'),
     });
   }
 
@@ -48,7 +58,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-book-query-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/book/query/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/book/query/index.ts'),
     });
   }
 
@@ -56,7 +66,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-book-update-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/book/update/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/book/update/index.ts'),
     });
   }
 
@@ -64,7 +74,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-book-delete-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/book/delete/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/book/delete/index.ts'),
     });
   }
 
@@ -73,7 +83,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-category-add-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/category/add/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/category/add/index.ts'),
     });
   }
 
@@ -81,7 +91,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-category-query-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/category/query/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/category/query/index.ts'),
     });
   }
 
@@ -89,7 +99,7 @@ export class LambdaFactory extends CommonFactory {
     const { appName, env } = this.context;
     return this.createLambda({
       functionName: `${appName}-category-delete-${env}`,
-      entry: path.join(__dirname, '../../../src/functions/category/delete/index.ts'),
+      entry: path.join(__dirname, this.baseDir, '/category/delete/index.ts'),
     });
   }
 

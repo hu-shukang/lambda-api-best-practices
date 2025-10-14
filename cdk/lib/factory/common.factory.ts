@@ -2,6 +2,7 @@ import * as cdk from 'aws-cdk-lib';
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as rds from 'aws-cdk-lib/aws-rds';
 
 import { AVAILABILITY_ZONES, Context, getContext } from '../../bin/context';
 
@@ -164,6 +165,19 @@ export class CommonFactory {
     return this.getTryCache(key, () => {
       const securityGroupId = cdk.Fn.importValue(key);
       return ec2.SecurityGroup.fromSecurityGroupId(this.stack, key, securityGroupId);
+    });
+  }
+
+  /**
+   * 通过 CloudFormation Output 获取 RDS Secret
+   */
+  public getDBSecretFromOutput() {
+    const { appName, env } = this.context;
+    const key = `${appName}-db-secret-name-${env}`;
+
+    return this.getTryCache(key, () => {
+      const dbSecretName = cdk.Fn.importValue(key);
+      return rds.DatabaseSecret.fromSecretNameV2(this.stack, key, dbSecretName);
     });
   }
 
