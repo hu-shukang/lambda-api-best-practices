@@ -4,6 +4,7 @@
     "": {
       "name": "lambda-api-best-practices",
       "dependencies": {
+        "@aws-lambda-powertools/jmespath": "^2.27.0",
         "@aws-lambda-powertools/logger": "^2.27.0",
         "@aws-lambda-powertools/parser": "^2.27.0",
         "@middy/core": "^6.4.5",
@@ -42,6 +43,8 @@
     "@asteasolutions/zod-to-openapi": ["@asteasolutions/zod-to-openapi@8.1.0", "", { "dependencies": { "openapi3-ts": "^4.1.2" }, "peerDependencies": { "zod": "^4.0.0" } }, "sha512-tQFxVs05J/6QXXqIzj6rTRk3nj1HFs4pe+uThwE95jL5II2JfpVXkK+CqkO7aT0Do5AYqO6LDrKpleLUFXgY+g=="],
 
     "@aws-lambda-powertools/commons": ["@aws-lambda-powertools/commons@2.27.0", "", {}, "sha512-LjrMrSNcAOUw5g9frev4J0NEs3B7AU0uemB0BXbNLAHrYUdP2ls+ncohwNYVVN+DwjfpYj+FYjdRhUlmWzs8Cw=="],
+
+    "@aws-lambda-powertools/jmespath": ["@aws-lambda-powertools/jmespath@2.27.0", "", { "dependencies": { "@aws-lambda-powertools/commons": "2.27.0" } }, "sha512-rCCcU/0NTE2jmvkTHBZ7wzPPneQCVrrmkYiHPO0Wgxm93yI4r9+zgV0thYN1o+JDdscLp3I2/5L9nZ8/RqUzPQ=="],
 
     "@aws-lambda-powertools/logger": ["@aws-lambda-powertools/logger@2.27.0", "", { "dependencies": { "@aws-lambda-powertools/commons": "2.27.0", "lodash.merge": "^4.6.2" }, "peerDependencies": { "@aws-lambda-powertools/jmespath": "2.27.0", "@middy/core": "4.x || 5.x || 6.x" }, "optionalPeers": ["@aws-lambda-powertools/jmespath", "@middy/core"] }, "sha512-q3W5GAxMs5usQE65mLY3sE6HCebnZxQhZoj0JjvmQRfzUOTfBKhCeKUA+M+G7i+JzhsgWzD0jovVY2d3+DrZbQ=="],
 
